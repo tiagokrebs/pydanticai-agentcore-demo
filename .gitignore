@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Docker
+.dockerignore
+
+# AWS Bedrock build artifacts
+.bedrock_agentcore/
