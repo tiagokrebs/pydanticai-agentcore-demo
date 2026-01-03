@@ -1,0 +1,60 @@
+default_agent: my_agent_with_memory_and_gateway
+agents:
+  my_agent_with_memory_and_gateway:
+    name: my_agent_with_memory_and_gateway
+    entrypoint: /Users/tiagokrebs/Projects/pydanticai-agentcire-demo/my_agent_with_memory_and_gateway.py
+    deployment_type: container
+    runtime_type: null
+    platform: linux/arm64
+    container_runtime: docker
+    source_path: /Users/tiagokrebs/Projects/pydanticai-agentcire-demo
+    aws:
+      execution_role: arn:aws:iam::294493538673:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-6e8bfe2d43
+      execution_role_auto_create: false
+      account: '294493538673'
+      region: us-west-2
+      ecr_repository: 294493538673.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-my_agent_with_memory_and_gateway
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: my_agent_with_memory_and_gateway-NWXSW44pfM
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:294493538673:runtime/my_agent_with_memory_and_gateway-NWXSW44pfM
+      agent_session_id: d2784008-32c5-4c5c-b3dd-b717d83bff2e
+    codebuild:
+      project_name: bedrock-agentcore-my_agent_with_memory_and_gateway-builder
+      execution_role: arn:aws:iam::294493538673:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-6e8bfe2d43
+      source_bucket: bedrock-agentcore-codebuild-sources-294493538673-us-west-2
+    memory:
+      mode: STM_ONLY
+      memory_id: my_agent_with_memory_and_gateway_mem-R81s8yE7Zo
+      memory_arn: arn:aws:bedrock-agentcore:us-west-2:294493538673:memory/my_agent_with_memory_and_gateway_mem-R81s8yE7Zo
+      memory_name: my_agent_with_memory_and_gateway_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: true
+    identity:
+      credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false
